@@ -9,7 +9,7 @@ import (
 func AutoDetectAndConvert(input string) (string, error) {
 	if input == "" {
 		return "", nil
-	}	
+	}
 	if isMorseCode(input) {
 		return morse.ToText(input), nil
 	}
@@ -21,38 +21,35 @@ func isMorseCode(s string) bool {
 	if s == "" {
 		return false
 	}
-	lines := strings.Split(s, "\n")
-	for _, line := range lines {
-		line = strings.TrimSpace(line)
-		if line == "" {
-			continue
-		}
-		for _, r := range line {
-			if !isValidMorseRune(r) {
+	if containsRussianLetters(s) {
+		return false
+	}
+	if containsLatinLetters(s) {
+		return false
+	}
+	words := strings.Fields(s)
+	for _, word := range words {
+		for _, r := range word {
+			if r != '.' && r != '-' {
 				return false
 			}
-		}
-		hasMorseSymbol := false
-		for _, r := range line {
-			if r == '.' || r == '-' {
-				hasMorseSymbol = true
-				break
-			}
-		}
-		if !hasMorseSymbol {
-			return false
 		}
 	}
 	return true
 }
 
-func isValidMorseRune(r rune) bool {
-	return r == '.' || r == '-' || r == ' ' || r == '\t'
-}
-
 func containsRussianLetters(s string) bool {
 	for _, r := range s {
 		if unicode.Is(unicode.Cyrillic, r) {
+			return true
+		}
+	}
+	return false
+}
+
+func containsLatinLetters(s string) bool {
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') {
 			return true
 		}
 	}
