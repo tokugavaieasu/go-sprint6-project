@@ -66,6 +66,5 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	response := fmt.Sprintf("Result:\n%s\n\nFile saved as: %s", result, filename)
-	w.Write([]byte(response))
+	w.Write([]byte(result))
 }
